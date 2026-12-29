@@ -16,8 +16,15 @@
 html{scroll-padding-top:16px}a:focus-visible{outline:3px solid #1a4f9c;outline-offset:3px}
 body{margin:0}
 a{color:#14181f}a:hover{color:#1f5a66}
-.halle{--x:69%;--y:60%;--r:470px;--a:38%;--b:62%}
-@media(max-width:760px){.halle{--x:54%;--y:230px;--r:300px;--a:-2%;--b:-1%}.halle>svg{height:370px!important;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.halle>.text{padding-top:372px!important}}
+.halle{--x:72%;--y:45%;position:relative;overflow:hidden;background:#101820;color:#fff}
+.schein{position:absolute;inset:0;background:radial-gradient(circle 620px at var(--x) var(--y),rgba(60,140,155,.42),rgba(16,24,32,0))}
+.reihe{position:relative;max-width:1200px;margin:0 auto;padding:72px 24px 128px;display:flex;flex-wrap:wrap;align-items:center;gap:48px 64px}
+.text{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.schau{flex:1 1 400px;min-width:0;width:100%;max-width:560px;height:auto;display:block}
+@media(max-width:760px){.reihe{padding:44px 24px 104px;gap:40px}.text{flex-basis:100%}}
+@media(prefers-reduced-motion:no-preference){
+.hoch{animation:hoch 1.5s 1s cubic-bezier(.6,0,.2,1) both}.runter{animation:runter 1.5s 1s cubic-bezier(.6,0,.2,1) both}.post{animation:post .5s 2.9s ease-out both}
+@keyframes hoch{from{transform:translateY(300px)}}@keyframes runter{from{transform:translateY(-100px)}}@keyframes post{from{opacity:0;transform:translateY(24px)}}}
 </style>
 </head>
 <body>
@@ -32,97 +39,23 @@ a{color:#14181f}a:hover{color:#1f5a66}
 </header>
 
 <main>
-<section class="halle" style="position: relative; min-height: 700px; background: #14181f; color: #ffffff; display: flex; align-items: flex-end; overflow: hidden">
-<svg viewBox="0 0 1600 820" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lagerhalle im Dunkeln, ein Lichtkegel fällt auf Gabelstapler und Maschine" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
-<path d="M0 0H1600V640H0Z" fill="#46525f"></path><path d="M0 0H1600V120H0Z" fill="#38434f"></path>
-<path d="M40 132H220V196H40Z" fill="#8ea3b5"></path><path d="M100 132V196M160 132V196" stroke="#38434f" stroke-width="5"></path>
-<path d="M300 132H480V196H300Z" fill="#8ea3b5"></path><path d="M360 132V196M420 132V196" stroke="#38434f" stroke-width="5"></path>
-<path d="M560 132H740V196H560Z" fill="#8ea3b5"></path><path d="M620 132V196M680 132V196" stroke="#38434f" stroke-width="5"></path>
-<path d="M820 132H1000V196H820Z" fill="#8ea3b5"></path><path d="M880 132V196M940 132V196" stroke="#38434f" stroke-width="5"></path>
-<path d="M1080 132H1260V196H1080Z" fill="#8ea3b5"></path><path d="M1140 132V196M1200 132V196" stroke="#38434f" stroke-width="5"></path>
-<path d="M1340 132H1520V196H1340Z" fill="#8ea3b5"></path><path d="M1400 132V196M1460 132V196" stroke="#38434f" stroke-width="5"></path>
-<path d="M0 60H1600M0 112H1600M0 112L50 60L100 112M100 112L150 60L200 112M200 112L250 60L300 112M300 112L350 60L400 112M400 112L450 60L500 112M500 112L550 60L600 112M600 112L650 60L700 112M700 112L750 60L800 112M800 112L850 60L900 112M900 112L950 60L1000 112M1000 112L1050 60L1100 112M1100 112L1150 60L1200 112M1200 112L1250 60L1300 112M1300 112L1350 60L1400 112M1400 112L1450 60L1500 112M1500 112L1550 60L1600 112" stroke="#5d6b79" stroke-width="7" fill="none"></path>
-<path d="M0 640H1600V820H0Z" fill="#77828d"></path><path d="M0 640H1600V652H0Z" fill="#38434f"></path>
-<path d="M0 742H1600V752H0Z" fill="#d9dde1"></path>
-<path d="M-6 316H116V326H-6Z" fill="#8a6a45"></path>
-<path d="M-2 266H52V316H-2Z" fill="#b98a57"></path><path d="M56 266H110V316H56Z" fill="#cfa470"></path><path d="M24 218H82V264H24Z" fill="#c1935f"></path>
-<path d="M144 316H266V326H144Z" fill="#8a6a45"></path>
-<path d="M150 246H182V316H150Z" fill="#3f7f8c"></path><path d="M150 270H182M150 292H182" stroke="#2c3640" stroke-width="3"></path><path d="M188 246H220V316H188Z" fill="#4a8f9d"></path><path d="M188 270H220M188 292H220" stroke="#2c3640" stroke-width="3"></path><path d="M226 246H258V316H226Z" fill="#3f7f8c"></path><path d="M226 270H258M226 292H258" stroke="#2c3640" stroke-width="3"></path>
-<path d="M294 316H416V326H294Z" fill="#8a6a45"></path>
-<path d="M298 226H412V316H298Z" fill="#c79a66"></path><path d="M348 226H362V316H348Z" fill="#e2c08f"></path>
-<path d="M444 316H566V326H444Z" fill="#8a6a45"></path>
-<path d="M448 238H562V316H448Z" fill="#dfe4e8"></path><path d="M448 238L562 316M562 238L448 316" stroke="#b3bdc6" stroke-width="4"></path>
-<path d="M594 316H716V326H594Z" fill="#8a6a45"></path>
-<path d="M598 238H712V316H598Z" fill="#dfe4e8"></path><path d="M598 238L712 316M712 238L598 316" stroke="#b3bdc6" stroke-width="4"></path>
-<path d="M-20 326H730V338H-20Z" fill="#5a6875"></path>
-<path d="M-6 468H116V478H-6Z" fill="#8a6a45"></path>
-<path d="M-2 418H52V468H-2Z" fill="#b98a57"></path><path d="M56 418H110V468H56Z" fill="#cfa470"></path><path d="M24 370H82V416H24Z" fill="#c1935f"></path>
-<path d="M144 468H266V478H144Z" fill="#8a6a45"></path>
-<path d="M148 378H262V468H148Z" fill="#c79a66"></path><path d="M198 378H212V468H198Z" fill="#e2c08f"></path>
-<path d="M294 468H416V478H294Z" fill="#8a6a45"></path>
-<path d="M298 378H412V468H298Z" fill="#c79a66"></path><path d="M348 378H362V468H348Z" fill="#e2c08f"></path>
-<path d="M444 468H566V478H444Z" fill="#8a6a45"></path>
-<path d="M448 378H562V468H448Z" fill="#c79a66"></path><path d="M498 378H512V468H498Z" fill="#e2c08f"></path>
-<path d="M594 468H716V478H594Z" fill="#8a6a45"></path>
-<path d="M598 390H712V468H598Z" fill="#dfe4e8"></path><path d="M598 390L712 468M712 390L598 468" stroke="#b3bdc6" stroke-width="4"></path>
-<path d="M-20 478H730V490H-20Z" fill="#5a6875"></path>
-<path d="M-6 620H116V630H-6Z" fill="#8a6a45"></path>
-<path d="M0 550H32V620H0Z" fill="#3f7f8c"></path><path d="M0 574H32M0 596H32" stroke="#2c3640" stroke-width="3"></path><path d="M38 550H70V620H38Z" fill="#4a8f9d"></path><path d="M38 574H70M38 596H70" stroke="#2c3640" stroke-width="3"></path><path d="M76 550H108V620H76Z" fill="#3f7f8c"></path><path d="M76 574H108M76 596H108" stroke="#2c3640" stroke-width="3"></path>
-<path d="M144 620H266V630H144Z" fill="#8a6a45"></path>
-<path d="M148 530H262V620H148Z" fill="#c79a66"></path><path d="M198 530H212V620H198Z" fill="#e2c08f"></path>
-<path d="M294 620H416V630H294Z" fill="#8a6a45"></path>
-<path d="M298 570H352V620H298Z" fill="#b98a57"></path><path d="M356 570H410V620H356Z" fill="#cfa470"></path><path d="M324 522H382V568H324Z" fill="#c1935f"></path>
-<path d="M444 620H566V630H444Z" fill="#8a6a45"></path>
-<path d="M450 550H482V620H450Z" fill="#3f7f8c"></path><path d="M450 574H482M450 596H482" stroke="#2c3640" stroke-width="3"></path><path d="M488 550H520V620H488Z" fill="#4a8f9d"></path><path d="M488 574H520M488 596H520" stroke="#2c3640" stroke-width="3"></path><path d="M526 550H558V620H526Z" fill="#3f7f8c"></path><path d="M526 574H558M526 596H558" stroke="#2c3640" stroke-width="3"></path>
-<path d="M594 620H716V630H594Z" fill="#8a6a45"></path>
-<path d="M600 550H632V620H600Z" fill="#3f7f8c"></path><path d="M600 574H632M600 596H632" stroke="#2c3640" stroke-width="3"></path><path d="M638 550H670V620H638Z" fill="#4a8f9d"></path><path d="M638 574H670M638 596H670" stroke="#2c3640" stroke-width="3"></path><path d="M676 550H708V620H676Z" fill="#3f7f8c"></path><path d="M676 574H708M676 596H708" stroke="#2c3640" stroke-width="3"></path>
-<path d="M-20 630H730V642H-20Z" fill="#5a6875"></path>
-<path d="M-26 200H-14V646H-26Z" fill="#26313c"></path>
-<path d="M124 200H136V646H124Z" fill="#26313c"></path>
-<path d="M274 200H286V646H274Z" fill="#26313c"></path>
-<path d="M424 200H436V646H424Z" fill="#26313c"></path>
-<path d="M574 200H586V646H574Z" fill="#26313c"></path>
-<path d="M724 200H736V646H724Z" fill="#26313c"></path>
-<path d="M804 316H926V326H804Z" fill="#8a6a45"></path>
-<path d="M808 266H862V316H808Z" fill="#b98a57"></path><path d="M866 266H920V316H866Z" fill="#cfa470"></path><path d="M834 218H892V264H834Z" fill="#c1935f"></path>
-<path d="M954 316H1076V326H954Z" fill="#8a6a45"></path>
-<path d="M958 226H1072V316H958Z" fill="#c79a66"></path><path d="M1008 226H1022V316H1008Z" fill="#e2c08f"></path>
-<path d="M790 326H1090V338H790Z" fill="#5a6875"></path>
-<path d="M804 468H926V478H804Z" fill="#8a6a45"></path>
-<path d="M810 398H842V468H810Z" fill="#3f7f8c"></path><path d="M810 422H842M810 444H842" stroke="#2c3640" stroke-width="3"></path><path d="M848 398H880V468H848Z" fill="#4a8f9d"></path><path d="M848 422H880M848 444H880" stroke="#2c3640" stroke-width="3"></path><path d="M886 398H918V468H886Z" fill="#3f7f8c"></path><path d="M886 422H918M886 444H918" stroke="#2c3640" stroke-width="3"></path>
-<path d="M954 468H1076V478H954Z" fill="#8a6a45"></path>
-<path d="M958 418H1012V468H958Z" fill="#b98a57"></path><path d="M1016 418H1070V468H1016Z" fill="#cfa470"></path><path d="M984 370H1042V416H984Z" fill="#c1935f"></path>
-<path d="M790 478H1090V490H790Z" fill="#5a6875"></path>
-<path d="M804 620H926V630H804Z" fill="#8a6a45"></path>
-<path d="M808 530H922V620H808Z" fill="#c79a66"></path><path d="M858 530H872V620H858Z" fill="#e2c08f"></path>
-<path d="M954 620H1076V630H954Z" fill="#8a6a45"></path>
-<path d="M960 550H992V620H960Z" fill="#3f7f8c"></path><path d="M960 574H992M960 596H992" stroke="#2c3640" stroke-width="3"></path><path d="M998 550H1030V620H998Z" fill="#4a8f9d"></path><path d="M998 574H1030M998 596H1030" stroke="#2c3640" stroke-width="3"></path><path d="M1036 550H1068V620H1036Z" fill="#3f7f8c"></path><path d="M1036 574H1068M1036 596H1068" stroke="#2c3640" stroke-width="3"></path>
-<path d="M790 630H1090V642H790Z" fill="#5a6875"></path>
-<path d="M784 200H796V646H784Z" fill="#26313c"></path>
-<path d="M934 200H946V646H934Z" fill="#26313c"></path>
-<path d="M1084 200H1096V646H1084Z" fill="#26313c"></path>
-<g transform="translate(44 0)">
-<ellipse cx="1360" cy="694" rx="200" ry="14" fill="#56616c"></ellipse>
-<path d="M1190 340Q1190 322 1208 322H1512Q1530 322 1530 340V690H1190Z" fill="#eef1f3"></path><path d="M1190 610H1530V690H1190Z" fill="#26313c"></path><path d="M1450 322H1512Q1530 322 1530 340V610H1450Z" fill="#cfd6dc"></path>
-<path d="M1216 356H1424V566H1216Z" fill="#26313c"></path><path d="M1228 368H1412V554H1228Z" fill="#6fb1bd"></path><path d="M1228 368H1330L1228 500Z" fill="#a5d3da"></path><path d="M1300 368H1340V440H1330L1320 470L1310 440H1300Z" fill="#26313c"></path><path d="M1262 514H1378V554H1262Z" fill="#8c98a3"></path><path d="M1320 368V554" stroke="#26313c" stroke-width="6"></path>
-<path d="M1466 366H1514V426H1466Z" fill="#26313c"></path><path d="M1472 372H1508V404H1472Z" fill="#8fd0a8"></path><circle cx="1480" cy="452" r="8" fill="#c9cfd5"></circle><circle cx="1502" cy="452" r="8" fill="#4f9d6b"></circle><path d="M1478 292H1490V322H1478Z" fill="#26313c"></path><path d="M1474 272H1494V292H1474Z" fill="#4f9d6b"></path>
-</g><g transform="translate(54 0)">
-<ellipse cx="930" cy="712" rx="210" ry="14" fill="#56616c"></ellipse>
-<path d="M800 470V600M950 452L976 600M792 462H956" stroke="#1b232b" stroke-width="12" stroke-linecap="round" fill="none"></path>
-<path d="M846 552Q846 516 872 516Q900 516 902 552L906 610H842Z" fill="#2f5f86"></path><path d="M888 540L940 572" stroke="#2f5f86" stroke-width="18" stroke-linecap="round"></path><circle cx="876" cy="494" r="20" fill="#d9a27c"></circle><path d="M854 490Q856 468 878 468Q896 468 898 486H908V492H854Z" fill="#ffffff"></path><path d="M936 590L950 562" stroke="#1b232b" stroke-width="8" stroke-linecap="round"></path>
-<path d="M762 604Q762 578 790 578H842L856 612H926L940 584H980L994 690H776Q762 690 762 676Z" fill="#2c7482"></path><path d="M762 650H990L994 690H776Q762 690 762 676Z" fill="#1f5a66"></path>
-<path d="M1000 330H1016V704H1000ZM1024 330H1036V704H1024Z" fill="#1b232b"></path><g transform="translate(0 -170)"><path d="M1036 640H1160V652H1036Z" fill="#1b232b"></path>
-<path d="M1044 626H1160V640H1044Z" fill="#8a6a45"></path><path d="M1046 520H1158V626H1046Z" fill="#d8ab74"></path><path d="M1094 520H1110V626H1094Z" fill="#efd2a5"></path></g>
-<circle cx="814" cy="678" r="34" fill="#1b232b"></circle><circle cx="814" cy="678" r="15" fill="#cfd6dc"></circle>
-<circle cx="970" cy="674" r="38" fill="#1b232b"></circle><circle cx="970" cy="674" r="17" fill="#cfd6dc"></circle>
-</g>
-</svg>
-<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(circle var(--r) at var(--x) var(--y), rgba(255,236,205,0.10) 0%, rgba(12,16,22,0.10) 45%, rgba(12,16,22,0.90) 100%)"></div>
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to right, rgba(12,16,22,0.92) -3%, rgba(12,16,22,0.80) var(--a), rgba(12,16,22,0) var(--b))"></div>
-<div class="text" style="position: relative; width: 100%; max-width: 1248px; margin: 0 auto; padding: 260px 24px 120px; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
-<h1 style="margin: 0; font-weight: 400; font-size: clamp(36px, 4.1vw, 53px); line-height: 1.1; max-width: 700px"><span style="display: block">Käufer suchen,</span> <span style="display: block">was Sie liefern.</span> <span style="display: block">Ich hebe es nach oben.</span></h1>
+<section class="halle">
+<div aria-hidden="true" class="schein"></div>
+<div class="reihe">
+<div class="text">
+<h1 style="margin: 0; font-weight: 400; font-size: clamp(36px, 4.1vw, 53px); line-height: 1.1; max-width: 600px"><span style="display: block">Käufer suchen,</span> <span style="display: block">was Sie liefern.</span> <span style="display: block">Ich hebe es nach oben.</span></h1>
 <p style="margin: 0; font-size: 21px; font-weight: 300; line-height: 1.5; max-width: 500px">Ich schalte Werbeanzeigen für Großhändler und alle, bei denen ein einzelner Verkauf viel wert ist: vom Gabelstapler bis zum Neuwagen. Damit man Sie bei Google und Bing findet, wenn jemand kaufen will.</p>
 <a href="tel:+493075437405" style="display: inline-block; background: #ffffff; color: #14181f; text-decoration: none; font-weight: 500; font-size: 20px; line-height: 1.2; padding: 17px 26px; border-radius: 4px">Anrufen: 030 75437405</a>
+</div>
+<svg class="schau" viewBox="0 0 580 580" role="img" aria-label="Schaubild: In einer Suchergebnisseite steigt Ihre Anzeige vom vierten auf den ersten Platz, danach kommt eine Anfrage an" font-family="'Fira Sans','Segoe UI',Arial,sans-serif">
+<rect width="520" height="530" rx="14" fill="#ffffff"/>
+<rect x="30" y="28" width="460" height="54" rx="27" fill="#ffffff" stroke="#98a2ac" stroke-width="1.5"/>
+<circle cx="60" cy="53" r="9" fill="none" stroke="#4d5762" stroke-width="3"/><path d="M67 60L74 67" stroke="#4d5762" stroke-width="3" stroke-linecap="round"/>
+<text x="90" y="62" font-size="20" fill="#14181f">transporter kaufen</text>
+<g class="runter"><g transform="translate(30 206)"><rect width="460" height="84" rx="8" fill="#f1f4f6"/><rect x="20" y="18" width="230" height="12" rx="3" fill="#aeb9c3"/><rect x="20" y="42" width="390" height="8" rx="3" fill="#d3dae0"/><rect x="20" y="58" width="300" height="8" rx="3" fill="#d3dae0"/></g><g transform="translate(30 306)"><rect width="460" height="84" rx="8" fill="#f1f4f6"/><rect x="20" y="18" width="190" height="12" rx="3" fill="#aeb9c3"/><rect x="20" y="42" width="360" height="8" rx="3" fill="#d3dae0"/><rect x="20" y="58" width="410" height="8" rx="3" fill="#d3dae0"/></g><g transform="translate(30 406)"><rect width="460" height="84" rx="8" fill="#f1f4f6"/><rect x="20" y="18" width="250" height="12" rx="3" fill="#aeb9c3"/><rect x="20" y="42" width="400" height="8" rx="3" fill="#d3dae0"/><rect x="20" y="58" width="260" height="8" rx="3" fill="#d3dae0"/></g></g>
+<g class="hoch"><g transform="translate(30 106)"><rect width="460" height="84" rx="8" fill="#1f5a66"/><text x="20" y="36" font-size="22" font-weight="500" fill="#ffffff">Ihre Anzeige</text><rect x="20" y="52" width="330" height="9" rx="3" fill="#8fc0c9"/><path d="M424 56V30M412 41L424 29L436 41" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g class="post"><g transform="translate(262 448)"><rect x="0" y="6" width="318" height="112" rx="12" fill="#0c1016" opacity="0.18"/><rect width="318" height="112" rx="12" fill="#14181f"/><rect width="318" height="112" rx="12" fill="none" stroke="#5a6875"/><circle cx="48" cy="56" r="26" fill="#ffffff"/><path d="M34 46H62V66H34ZM34 47L48 58L62 47" fill="none" stroke="#1f5a66" stroke-width="3" stroke-linejoin="round"/><text x="92" y="48" font-size="21" font-weight="500" fill="#ffffff">Neue Anfrage</text><text x="92" y="77" font-size="18" fill="#c9d3da">„Ist der noch zu haben?“</text></g></g>
+</svg>
 </div>
 </section>
 
