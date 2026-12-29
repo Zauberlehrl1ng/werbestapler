@@ -1,0 +1,8 @@
+# Send every visitor to the secure address without www
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://werbestapler.de%{REQUEST_URI} [R=302,L]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://werbestapler.de%{REQUEST_URI} [R=302,L]
+</IfModule>
