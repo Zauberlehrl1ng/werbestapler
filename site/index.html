@@ -29,19 +29,16 @@ a{color:#17201a}a:hover{color:#1f5238}
 .hell,.hell:hover{background:#fff;color:#17201a}
 .karte{flex:1 1 520px;min-width:0;box-sizing:border-box;background:#fff;color:#17201a;border-radius:8px;padding:clamp(20px,3vw,36px)}
 .karte [hidden]{display:none!important}
-.karte fieldset{border:0;margin:0 0 26px;padding:0;min-width:0}.karte legend{padding:0;margin-bottom:14px;font-size:23px;font-weight:500;line-height:1.25}
-.wahl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.zeiten{margin-top:14px;grid-template-columns:repeat(5,minmax(0,1fr))}
-.wahl label{position:relative;display:block;text-align:center;border:1px solid #a39c8e;border-radius:4px;padding:9px 2px;line-height:1.3;cursor:pointer}
+.karte fieldset{border:0;margin:0;padding:0;min-width:0}.karte legend{padding:0;margin-bottom:6px;font-weight:500}.karte legend span{font-weight:400;color:#57544c}
+.wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(30%,1fr));gap:8px}@media(max-width:480px){.wahl{font-size:16px}}
+.wahl label{position:relative;display:grid;place-items:center;text-align:center;border:1px solid #a39c8e;border-radius:4px;padding:9px 2px;line-height:1.3;cursor:pointer}
 .wahl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .wahl label:hover{border-color:#1f5238}.wahl label:has(:checked){background:#1f5238;border-color:#1f5238;color:#fff}.wahl label:has(:focus-visible){outline:3px solid #1f5238;outline-offset:2px}
-.wahl b{display:block;font-weight:500}
-.ohne{display:flex;gap:10px;align-items:flex-start;margin-top:16px;cursor:pointer}.ohne input{width:20px;height:20px;margin:4px 0 0;flex:none;accent-color:#1f5238}
 .felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px 20px;margin-bottom:24px}.breit{grid-column:1/-1}
-.felder label{display:block;font-weight:500;margin-bottom:4px}.felder label span{font-weight:400;color:#57544c}
-.felder input{box-sizing:border-box;width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #8a8375;border-radius:4px;padding:11px 12px}.felder input:focus,.karte button:focus-visible{outline:3px solid #1f5238;outline-offset:1px}
-.felder input[aria-invalid=true]{border-color:#b3261e}.fehler{margin:6px 0 0;color:#b3261e;font-size:16px}.fehler:empty{display:none}
-.klein{margin:16px 0 0;font-size:16px;color:#57544c}#fertig{outline:0}#fertig h3{margin:0 0 10px;font-size:27px;font-weight:500;line-height:1.25}#fertig p{margin:0 0 22px}
-@media(max-width:480px){.zeiten{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.felder>div>label{display:block;font-weight:500;margin-bottom:4px}.felder>div>label span{font-weight:400;color:#57544c}
+.felder>div>input,textarea{display:block;resize:vertical;box-sizing:border-box;width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #8a8375;border-radius:4px;padding:11px 12px}.felder>div>input:focus,textarea:focus,.karte button:focus-visible{outline:3px solid #1f5238;outline-offset:1px}
+.felder [aria-invalid=true]{border-color:#b3261e}.fehler{margin:6px 0 0;color:#b3261e;font-size:16px}.fehler:empty{display:none}
+.klein{margin:16px 0 0;font-size:16px;color:#57544c}#fertig{outline:0}#fertig h3{margin:0 0 10px;font-size:27px;font-weight:500;line-height:1.25}#fertig p{margin:0}
 </style>
 </head>
 <body>
@@ -51,7 +48,7 @@ a{color:#17201a}a:hover{color:#1f5238}
 <div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px">
 <div style="display: flex; align-items: center; gap: 12px; font-size: 27px; font-weight: 600; line-height: 1">
 <span>WerbeStapler</span></div>
-<nav aria-label="Hauptmenü" style="display: flex; flex-wrap: wrap; gap: 0 28px"><a href="#ablauf" style="color: #17201a; text-decoration: none; padding: 10px 0">Ablauf</a><a href="#pruefung" style="color: #17201a; text-decoration: none; padding: 10px 0">Firmen-Check</a><a href="#preis" style="color: #17201a; text-decoration: none; padding: 10px 0">Preis</a><a href="#fragen" style="color: #17201a; text-decoration: none; padding: 10px 0">Fragen</a><a href="#termin" style="color: #17201a; text-decoration: none; padding: 10px 0">Termin</a></nav>
+<nav aria-label="Hauptmenü" style="display: flex; flex-wrap: wrap; gap: 0 28px"><a href="#ablauf" style="color: #17201a; text-decoration: none; padding: 10px 0">Ablauf</a><a href="#pruefung" style="color: #17201a; text-decoration: none; padding: 10px 0">Firmen-Check</a><a href="#preis" style="color: #17201a; text-decoration: none; padding: 10px 0">Preis</a><a href="#fragen" style="color: #17201a; text-decoration: none; padding: 10px 0">Fragen</a><a href="#anfrage" style="color: #17201a; text-decoration: none; padding: 10px 0">Anfrage</a></nav>
 </div>
 </header>
 
@@ -62,7 +59,7 @@ a{color:#17201a}a:hover{color:#1f5238}
 <div class="text">
 <h1 style="margin: 0; font-weight: 400; font-size: clamp(36px, 4.1vw, 53px); line-height: 1.1; max-width: 600px"><span style="display: block">Käufer suchen,</span> <span style="display: block">was Sie liefern.</span> <span style="display: block">Ich hebe es nach oben.</span></h1>
 <p style="margin: 0; font-size: 21px; font-weight: 300; line-height: 1.5; max-width: 500px">Ich schalte Werbeanzeigen für Großhändler und alle, bei denen ein einzelner Verkauf viel wert ist: vom Gabelstapler bis zum Neuwagen. Damit man Sie bei Google und Bing findet, wenn jemand kaufen will.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px"><a href="#termin" class="knopf hell">Termin aussuchen</a><a href="tel:+493075437405" style="color: #ffffff; padding: 8px 0">oder anrufen: 030 75437405</a></div>
+<a href="#anfrage" class="knopf hell">Erstgespräch anfragen</a>
 </div>
 <svg class="schau" viewBox="0 0 580 580" role="img" aria-label="Schaubild: In einer Suchergebnisseite steigt Ihre Anzeige vom vierten auf den ersten Platz, danach kommt eine Anfrage an" font-family="'Fira Sans','Segoe UI',Arial,sans-serif">
 <rect width="520" height="530" rx="14" fill="#ffffff"/>
@@ -111,7 +108,7 @@ a{color:#17201a}a:hover{color:#1f5238}
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <h2 style="margin: 0; font-weight: 300; font-size: clamp(32px, 3.8vw, 48px); line-height: 1.15; text-wrap: balance">Für Waren, bei denen ein Verkauf zählt</h2>
 <p style="margin: 0">Mein Angebot passt am besten, wenn ein einzelner Auftrag mindestens etwa 10.000 € bringt. Rechnet es sich bei Ihnen nicht, sage ich das im ersten Gespräch.</p>
-<p style="margin: 0">Ihre Ware steht nicht dabei? Fragen Sie trotzdem, auf den Wert kommt es an.</p>
+<p style="margin: 0">Ihre Ware steht nicht dabei? Fragen Sie trotzdem an, auf den Wert kommt es an.</p>
 </div>
 <div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0 40px">
 <div style="border-top: 1px solid #d5cfc3; padding: 20px 0"><div style="font-size: 27px; font-weight: 300; line-height: 1.2">Maschinen</div><div style="color: #57544c">neu, gebraucht, mit Wartung</div></div><div style="border-top: 1px solid #d5cfc3; padding: 20px 0"><div style="font-size: 27px; font-weight: 300; line-height: 1.2">Autos und Nutzfahrzeuge</div><div style="color: #57544c">Kauf, Leasing, Fuhrpark</div></div><div style="border-top: 1px solid #d5cfc3; padding: 20px 0"><div style="font-size: 27px; font-weight: 300; line-height: 1.2">Stapler und Lagertechnik</div><div style="color: #57544c">Regale, Tore, Fördertechnik</div></div><div style="border-top: 1px solid #d5cfc3; padding: 20px 0"><div style="font-size: 27px; font-weight: 300; line-height: 1.2">Wohnmobile und Boote</div><div style="color: #57544c">neu und gebraucht</div></div><div style="border-top: 1px solid #d5cfc3; padding: 20px 0"><div style="font-size: 27px; font-weight: 300; line-height: 1.2">Großküchen und Läden</div><div style="color: #57544c">Einrichtung für Betriebe</div></div><div style="border-top: 1px solid #d5cfc3; padding: 20px 0"><div style="font-size: 27px; font-weight: 300; line-height: 1.2">Haus und Garten</div><div style="color: #57544c">Küchen, Pools, Wintergärten</div></div>
@@ -154,7 +151,7 @@ a{color:#17201a}a:hover{color:#1f5238}
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px; color: #e6e1d6">
 <p style="margin: 0"><strong style="font-weight: 600; color: #ffffff">Darin enthalten:</strong> Wettbewerbs-Check vor dem Start, Einrichtung, laufende Betreuung und die monatliche Rückmeldung.</p>
 <p style="margin: 0"><strong style="font-weight: 600; color: #ffffff">Dazu kommt Ihr Werbebudget.</strong> Das zahlen Sie direkt an Google und Microsoft. Wie hoch es ist, legen Sie fest, und ohne Ihr Ja wird es nicht erhöht.</p>
-<p style="margin: 0"><strong style="font-weight: 600; color: #ffffff">Pause jederzeit.</strong> Ausverkauft oder Betriebsferien: Ein Anruf, und die Anzeigen ruhen.</p>
+<p style="margin: 0"><strong style="font-weight: 600; color: #ffffff">Pause jederzeit.</strong> Ausverkauft oder Betriebsferien: Eine kurze Nachricht, und die Anzeigen ruhen.</p>
 </div>
 </div>
 </section>
@@ -167,40 +164,36 @@ a{color:#17201a}a:hover{color:#1f5238}
 <div style="border-top: 1px solid #d5cfc3; padding: 22px 0"><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 500; line-height: 1.3">Warum auch Bing?</h3><p style="margin: 0">Bing ist die Suchmaschine von Microsoft und auf vielen Windows-Rechnern voreingestellt, auch im Büro. Dort suchen weniger Leute als bei Google, aber oft werben auch weniger Wettbewerber. Ob es sich für Sie lohnt, sehen wir an den Zahlen. Der Preis bleibt gleich.</p></div>
 <div style="border-top: 1px solid #d5cfc3; padding: 22px 0"><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 500; line-height: 1.3">Wie viele Anfragen bekomme ich?</h3><p style="margin: 0">Das kann Ihnen vorher niemand seriös versprechen. Bei teuren Produkten suchen weniger Leute, und die Entscheidung dauert oft länger. Nach den ersten Wochen sehen wir echte Zahlen und entscheiden damit.</p></div>
 <div style="border-top: 1px solid #d5cfc3; padding: 22px 0"><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 500; line-height: 1.3">Was muss ich selbst tun?</h3><p style="margin: 0">Anfragen schnell beantworten und mir sagen, welche davon gut waren.</p></div>
-<div style="border-top: 1px solid #d5cfc3; padding: 22px 0"><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 500; line-height: 1.3">Mit wem habe ich zu tun?</h3><p style="margin: 0">Mit mir, Marlon Gomoll. Ich richte Ihre Anzeigen ein, betreue sie und gehe ans Telefon.</p></div>
+<div style="border-top: 1px solid #d5cfc3; padding: 22px 0"><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 500; line-height: 1.3">Mit wem habe ich zu tun?</h3><p style="margin: 0">Mit mir, Marlon Gomoll. Ich richte Ihre Anzeigen ein, betreue sie und beantworte Ihre Fragen.</p></div>
 </div>
 </div>
 </section>
 
-<section id="termin" style="background: #1f5238; color: #ffffff">
+<section id="anfrage" style="background: #1f5238; color: #ffffff">
 <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 72px">
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<h2 style="margin: 0; font-weight: 300; font-size: clamp(32px, 3.8vw, 48px); line-height: 1.15; text-wrap: balance">Suchen Sie sich einen Termin aus</h2>
-<p style="margin: 0; max-width: 460px">Ich rufe Sie zur gewählten Zeit an. Das Gespräch dauert höchstens 30 Minuten und kostet nichts.</p>
-<p style="margin: 0; max-width: 460px">Sie telefonieren lieber gleich? <a href="tel:+493075437405" style="color: #ffffff; white-space: nowrap">030 75437405</a><br>Oder schreiben Sie an <a href="mailto:kontakt@werbestapler.de" style="color: #ffffff">kontakt@werbestapler.de</a></p>
+<h2 style="margin: 0; font-weight: 300; font-size: clamp(32px, 3.8vw, 48px); line-height: 1.15; text-wrap: balance">Erzählen Sie mir, was Sie verkaufen</h2>
+<p style="margin: 0; max-width: 460px">Ich sehe mir jede Anfrage selbst an und prüfe, ob sich Anzeigen für Sie lohnen. Danach melde ich mich bei Ihnen.</p>
+<p style="margin: 0; max-width: 460px">Das erste Gespräch kostet nichts.</p>
 </div>
 <div class="karte">
-<form id="tf" action="termin.php" method="post" novalidate>
-<fieldset><legend>Wann passt es Ihnen?</legend>
-<div id="tage" class="wahl"></div>
-<div id="zeiten" class="wahl zeiten" aria-live="polite"></div>
-<label class="ohne"><input type="checkbox" id="ohne"> Ohne festen Termin, melden Sie sich bei mir</label>
-<p class="fehler" id="f-termin"></p>
-</fieldset>
+<form id="af" action="anfrage.php" method="post" novalidate>
 <div class="felder">
+<div class="breit"><label for="was">Was verkaufen Sie?</label><textarea id="was" name="was" rows="3" maxlength="1000" required aria-describedby="f-was"></textarea><p class="fehler" id="f-was"></p></div>
+<fieldset class="breit"><legend>Was bringt ein typischer Verkauf ein? <span>(freiwillig)</span></legend><div class="wahl"><label><input type="radio" name="wert" value="unter 10.000 €"><span>unter 10.000&nbsp;€</span></label><label><input type="radio" name="wert" value="10.000 bis 50.000 €"><span>bis 50.000&nbsp;€</span></label><label><input type="radio" name="wert" value="über 50.000 €"><span>über 50.000&nbsp;€</span></label></div></fieldset>
 <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="f-name"><p class="fehler" id="f-name"></p></div>
-<div><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="40" aria-describedby="f-telefon"><p class="fehler" id="f-telefon"></p></div>
 <div><label for="firma">Firma <span>(freiwillig)</span></label><input id="firma" name="firma" autocomplete="organization" maxlength="100"></div>
-<div><label for="email">E-Mail <span>(freiwillig)</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="f-email"><p class="fehler" id="f-email"></p></div>
-<div class="breit"><label for="was">Was verkaufen Sie? <span>(freiwillig)</span></label><input id="was" name="was" maxlength="300"></div>
+<div><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="40" aria-describedby="f-telefon"><p class="fehler" id="f-telefon"></p></div>
+<div><label for="email">oder E-Mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="f-email"><p class="fehler" id="f-email"></p></div>
+<fieldset class="breit"><legend>Wann sind Sie gut erreichbar? <span>(freiwillig)</span></legend><div class="wahl"><label><input type="radio" name="zeit" value="vormittags"><span>vormittags</span></label><label><input type="radio" name="zeit" value="nachmittags"><span>nachmittags</span></label></div></fieldset>
 </div>
 <div hidden><label for="webseite">Bitte leer lassen</label><input id="webseite" name="webseite" tabindex="-1" autocomplete="off"></div>
-<button class="knopf" type="submit">Termin buchen</button>
+<button class="knopf" type="submit">Erstgespräch anfragen</button>
 <p class="fehler" id="f-allgemein" role="alert"></p>
 <p class="klein">Ihre Angaben nutze ich nur für diese Anfrage. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p>
 </form>
-<div id="fertig" tabindex="-1" hidden><h3></h3><p></p><a class="knopf" id="ics" download="termin-werbestapler.ics">In meinen Kalender eintragen</a></div>
-<noscript><p>Für die Terminauswahl braucht Ihr Browser JavaScript. Sie erreichen mich auch per E-Mail oder Telefon.</p></noscript>
+<div id="fertig" tabindex="-1" hidden><h3>Ihre Anfrage ist da</h3><p>Danke. Ich sehe sie mir an und melde mich bei Ihnen.</p></div>
+<noscript><p>Das Formular braucht JavaScript. Sie können mir auch schreiben: <a href="mailto:kontakt@werbestapler.de">kontakt@werbestapler.de</a></p></noscript>
 </div>
 </div>
 </section>
@@ -209,7 +202,7 @@ a{color:#17201a}a:hover{color:#1f5238}
 <footer style="background: #17201a; color: #e6e1d6; font-size: 16px">
 <div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px">
 <div>WerbeStapler, Marlon Gomoll, Berlin. Angebot nur für Unternehmen. Kein Unternehmen von Google oder Microsoft.</div>
-<div style="display: flex; gap: 24px"><a href="impressum.html" style="color: #ffffff">Impressum</a><a href="datenschutz.html" style="color: #ffffff">Datenschutz</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="tel:+493075437405" style="color: #e6e1d6; text-decoration: none">030 75437405</a><a href="impressum.html" style="color: #ffffff">Impressum</a><a href="datenschutz.html" style="color: #ffffff">Datenschutz</a></div>
 </div>
 </footer>
 </div>
@@ -219,31 +212,17 @@ h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();h.style.s
 </script>
 <script>
 (function(){
-var f=document.getElementById('tf'),tage=document.getElementById('tage'),zeiten=document.getElementById('zeiten'),ohne=document.getElementById('ohne'),knopf=f.querySelector('button'),frei={},$=function(i){return document.getElementById(i)};
-var WT=['So','Mo','Di','Mi','Do','Fr','Sa'],WL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
-function tag(d){var p=d.split('-');return new Date(+p[0],p[1]-1,+p[2])}
-function wahl(ort,name,wert,oben,unten){var l=document.createElement('label'),i=document.createElement('input'),b=document.createElement(unten?'b':'span');i.type='radio';i.name=name;i.value=wert;b.textContent=oben;l.append(i,b);if(unten)l.append(unten);ort.append(l);return i}
-function zeigeZeiten(){var d=f.querySelector('[name=tag]:checked');zeiten.textContent='';if(d)frei[d.value].forEach(function(u){wahl(zeiten,'termin',d.value+' '+u,u)})}
-function laden(){return fetch('termin.php',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){frei=j.tage||{};tage.textContent='';Object.keys(frei).forEach(function(d,n){var x=tag(d);wahl(tage,'tag',d,WT[x.getDay()],x.getDate()+'.'+(x.getMonth()+1)+'.').checked=n===0});if(!Object.keys(frei).length)throw 0;zeigeZeiten()}).catch(function(){ohne.checked=true;um();ohne.parentNode.hidden=true;tage.hidden=zeiten.hidden=true;f.querySelector('legend').textContent='Ich melde mich bei Ihnen'})}
-function um(){tage.hidden=zeiten.hidden=ohne.checked;knopf.textContent=ohne.checked?'Anfrage senden':'Termin buchen';$('f-termin').textContent=''}
-tage.addEventListener('change',zeigeZeiten);ohne.addEventListener('change',um);zeiten.addEventListener('change',function(){$('f-termin').textContent=''});
-function fehler(e){var erstes;['termin','name','telefon','email','allgemein'].forEach(function(k){$('f-'+k).textContent=e[k]||'';var i=$(k);if(i&&i.tagName==='INPUT'){i.setAttribute('aria-invalid',e[k]?'true':'false');if(e[k]&&!erstes)erstes=i}if(k==='termin'&&e[k])erstes=zeiten.querySelector('input')||ohne});if(erstes)erstes.focus()}
-function kalender(w){var s=w.replace(/[-:]/g,'').replace(' ','T')+'00',m=+w.slice(14)+30,h=+w.slice(11,13)+(m>59?1:0),e=s.slice(0,9)+('0'+h).slice(-2)+('0'+m%60).slice(-2)+'00';return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WerbeStapler//Termin//DE','BEGIN:VTIMEZONE','TZID:Europe/Berlin','BEGIN:STANDARD','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','END:STANDARD','BEGIN:DAYLIGHT','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','END:DAYLIGHT','END:VTIMEZONE','BEGIN:VEVENT','UID:'+s+'-'+Math.random().toString(36).slice(2)+'@werbestapler.de','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;TZID=Europe/Berlin:'+s,'DTEND;TZID=Europe/Berlin:'+e,'SUMMARY:Anruf von Marlon Gomoll (WerbeStapler)','DESCRIPTION:Telefon: 030 75437405','END:VEVENT','END:VCALENDAR',''].join('\r\n')}
-f.addEventListener('submit',function(ev){ev.preventDefault();
-var w=ohne.checked?null:f.querySelector('[name=termin]:checked'),e={};
-if(!ohne.checked&&!w)e.termin='Bitte wählen Sie eine Uhrzeit.';
-if(!$('name').value.trim())e.name='Bitte geben Sie Ihren Namen an.';
-if(!$('telefon').value.trim()&&(!ohne.checked||!$('email').value.trim()))e.telefon=ohne.checked?'Bitte geben Sie Telefon oder E-Mail an.':'Unter welcher Nummer soll ich anrufen?';
+var f=document.getElementById('af'),knopf=f.querySelector('button'),$=function(i){return document.getElementById(i)};
+function fehler(e){var erstes;['was','name','telefon','email','allgemein'].forEach(function(k){$('f-'+k).textContent=e[k]||'';var i=$(k);if(i){i.setAttribute('aria-invalid',e[k]?'true':'false');if(e[k]&&!erstes)erstes=i}});if(erstes)erstes.focus()}
+f.addEventListener('submit',function(ev){ev.preventDefault();var e={},leer=function(i){return !$(i).value.trim()};
+if(leer('was'))e.was='Bitte schreiben Sie kurz, was Sie verkaufen.';
+if(leer('name'))e.name='Bitte geben Sie Ihren Namen an.';
+if(leer('telefon')&&leer('email'))e.telefon='Bitte geben Sie Telefon oder E-Mail an.';
 fehler(e);if(Object.keys(e).length)return;
-var d=new FormData(f);d.delete('tag');if(ohne.checked)d.delete('termin');knopf.disabled=true;
-fetch('termin.php',{method:'POST',body:d}).then(function(r){return r.json()}).then(function(j){
-if(!j.ok){fehler(j.fehler||{allgemein:'x'});if(j.fehler&&j.fehler.termin)laden();return}
-var z=$('fertig'),x=w&&tag(w.value.slice(0,10));
-z.querySelector('h3').textContent=w?'Ihr Termin steht':'Ihre Anfrage ist da';
-z.querySelector('p').textContent=w?'Ich rufe Sie am '+WL[x.getDay()]+', '+x.getDate()+'.'+(x.getMonth()+1)+'., um '+w.value.slice(11)+' Uhr an. Wenn etwas dazwischenkommt, genügt eine kurze Nachricht.':'Danke, ich melde mich bei Ihnen.';
-if(w)$('ics').href=URL.createObjectURL(new Blob([kalender(w.value)],{type:'text/calendar'}));else $('ics').hidden=true;
-f.hidden=true;z.hidden=false;z.focus()}).catch(function(){fehler({allgemein:'Das hat leider nicht geklappt. Bitte schreiben Sie an kontakt@werbestapler.de oder rufen Sie an: 030 75437405.'})}).finally(function(){knopf.disabled=false})});
-laden();
+knopf.disabled=true;
+fetch('anfrage.php',{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(j){
+if(!j.ok)return fehler(j.fehler);
+f.hidden=true;$('fertig').hidden=false;$('fertig').focus()}).catch(function(){fehler({allgemein:'Das hat leider nicht geklappt. Bitte schreiben Sie an kontakt@werbestapler.de.'})}).then(function(){knopf.disabled=false})});
 })();
 </script>
 </body>
