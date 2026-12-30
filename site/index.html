@@ -41,7 +41,6 @@ a{color:#17201a}a:hover{color:#1f5238}
 .unsichtbar{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.breit{grid-column:1/-1}
 .summe{background:#f3f0e9;border-radius:4px;padding:16px 18px;margin-bottom:20px}.summe div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}.summe b{font-weight:500}.summe p{margin:8px 0 0;font-size:16px;color:#57544c}
 .haken{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.haken input{width:20px;height:20px;margin:4px 0 0;flex:none;accent-color:#1f5238}div.nurbuchen:not(.breit){margin-bottom:24px}
-.mandat{margin:10px 0 0 30px;font-size:15px;line-height:1.5;color:#57544c}.mandat p{margin:0 0 8px}
 </style>
 </head>
 <body>
@@ -186,15 +185,11 @@ a{color:#17201a}a:hover{color:#1f5238}
 <div><label for="firma">Firma</label><input id="firma" name="firma" autocomplete="organization" maxlength="100" required aria-describedby="f-firma"><p class="fehler" id="f-firma"></p></div>
 <div><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="40" required aria-describedby="f-telefon"><p class="fehler" id="f-telefon"></p></div>
 <div class="breit nurbuchen"><label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="f-email"><p class="fehler" id="f-email"></p></div>
-<div class="breit nurbuchen"><label for="iban">IBAN des Firmenkontos</label><input id="iban" name="iban" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="42" required aria-describedby="f-iban"><p class="fehler" id="f-iban"></p></div>
 </div>
 <div class="nurbuchen">
-<div class="summe"><div><b>Betreuung Ihrer Anzeigen</b><b>300 € im Monat</b></div><div><span>mit 57 € Umsatzsteuer</span><span>357 € im Monat</span></div><p>Monatlich kündbar. Zahlung monatlich im Voraus per Lastschrift, das erste Mal nach meiner Bestätigung. Ihr Werbebudget zahlen Sie direkt an Google und Microsoft.</p></div>
+<div class="summe"><div><b>Betreuung Ihrer Anzeigen</b><b>300 € im Monat</b></div><div><span>mit 57 € Umsatzsteuer</span><span>357 € im Monat</span></div><p>Monatlich kündbar. Zahlung monatlich im Voraus auf Rechnung, das erste Mal nach meiner Bestätigung. Ihr Werbebudget zahlen Sie direkt an Google und Microsoft.</p></div>
 <label class="haken"><input type="checkbox" id="agb" name="agb" value="ja" required aria-describedby="f-agb"><span>Ich buche für ein Unternehmen und akzeptiere die <a href="agb.html" target="_blank">AGB</a>.</span></label>
 <p class="fehler" id="f-agb"></p>
-<label class="haken" style="margin-top:14px"><input type="checkbox" id="mandat" name="mandat" value="ja" required aria-describedby="f-mandat mandatstext"><span>Ich erteile das SEPA-Lastschriftmandat für dieses Konto.</span></label>
-<p class="fehler" id="f-mandat"></p>
-<div id="mandatstext" class="mandat"><p>Ich ermächtige Marlon Gomoll, WerbeStapler, Zahlungen von meinem Konto mittels Lastschrift einzuziehen. Zugleich weise ich mein Kreditinstitut an, die von Marlon Gomoll, WerbeStapler, auf mein Konto gezogenen Lastschriften einzulösen.</p><p>Hinweis: Ich kann innerhalb von acht Wochen, beginnend mit dem Belastungsdatum, die Erstattung des belasteten Betrages verlangen. Es gelten dabei die mit meinem Kreditinstitut vereinbarten Bedingungen.</p><p>Zahlungsempfänger: Marlon Gomoll, WerbeStapler, Stralauer Platz 34, 10243 Berlin. Gläubiger-Identifikationsnummer: GLAEUBIGER_ID. Die Mandatsreferenz erhalten Sie mit der Eingangsbestätigung. Wiederkehrende Zahlung.</p></div>
 </div>
 <div hidden><label for="webseite">Bitte leer lassen</label><input id="webseite" name="webseite" tabindex="-1" autocomplete="off"></div>
 <button class="knopf" type="submit">Kostenpflichtig buchen</button>
@@ -222,8 +217,7 @@ h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();h.style.s
 <script>
 (function(){
 var f=document.getElementById('af'),knopf=f.querySelector('button'),$=function(i){return document.getElementById(i)};
-function fehler(e){var erstes;['firma','telefon','email','iban','agb','mandat','allgemein'].forEach(function(k){$('f-'+k).textContent=e[k]||'';var i=$(k);if(i){i.setAttribute('aria-invalid',e[k]?'true':'false');if(e[k]&&!erstes)erstes=i}});if(erstes)erstes.focus()}
-function ibanok(v){v=v.replace(/\s/g,'').toUpperCase();if(!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(v)||(v.slice(0,2)==='DE'&&v.length!==22))return false;var r=0;(v.slice(4)+v.slice(0,4)).replace(/[A-Z]/g,function(c){return c.charCodeAt(0)-55}).split('').forEach(function(z){r=(r*10+ +z)%97});return r===1}
+function fehler(e){var erstes;['firma','telefon','email','agb','allgemein'].forEach(function(k){$('f-'+k).textContent=e[k]||'';var i=$(k);if(i){i.setAttribute('aria-invalid',e[k]?'true':'false');if(e[k]&&!erstes)erstes=i}});if(erstes)erstes.focus()}
 function bucht(){return f.elements.art.value==='buchen'}
 function um(){var b=bucht();f.querySelectorAll('.nurbuchen').forEach(function(x){x.hidden=!b});knopf.textContent=b?'Kostenpflichtig buchen':'Rückruf anfragen';$('hinweis').textContent='Ihre Angaben nutze ich nur für '+(b?'Ihre Buchung.':'diese Anfrage.')}
 f.addEventListener('change',function(ev){if(ev.target.name==='art')um()});um();
@@ -232,8 +226,6 @@ f.addEventListener('submit',function(ev){ev.preventDefault();var e={},leer=funct
 if(leer('firma'))e.firma='Bitte geben Sie Ihre Firma an.';
 if(leer('telefon'))e.telefon='Unter welcher Nummer erreiche ich Sie?';
 if(bucht()&&leer('email'))e.email='Wohin darf ich Bestätigung und Rechnung schicken?';
-if(bucht()&&!ibanok($('iban').value))e.iban=leer('iban')?'Von welchem Konto darf ich den Betrag einziehen?':'Diese IBAN stimmt nicht.';
-if(bucht()&&!$('mandat').checked)e.mandat='Bitte erteilen Sie das Lastschriftmandat.';
 if(bucht()&&!$('agb').checked)e.agb='Bitte bestätigen Sie die AGB.';
 fehler(e);if(Object.keys(e).length)return;
 knopf.disabled=true;
