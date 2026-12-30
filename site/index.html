@@ -176,7 +176,7 @@ a{color:#17201a}a:hover{color:#1f5238}
 <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 72px">
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <h2 style="margin: 0; font-weight: 300; font-size: clamp(32px, 3.8vw, 48px); line-height: 1.15; text-wrap: balance">Buchen Sie direkt online</h2>
-<p style="margin: 0; max-width: 460px">Ich sehe mir an, was Sie verkaufen und wer in Ihrer Branche schon wirbt. Dann bestätige ich Ihre Buchung per E-Mail und fange an.</p>
+<p style="margin: 0; max-width: 460px">Ich sehe mir an, was Sie verkaufen und wer in Ihrer Branche schon wirbt. Innerhalb von sieben Tagen haben Sie meine Antwort per E-Mail. Nach meiner Zusage und der ersten Zahlung fange ich an.</p>
 <p style="margin: 0; max-width: 460px">Passt es nicht, sage ich ab. Dann kostet es Sie nichts.</p>
 </div>
 <div class="karte">
@@ -189,8 +189,8 @@ a{color:#17201a}a:hover{color:#1f5238}
 <div class="breit nurbuchen"><label for="iban">IBAN des Firmenkontos</label><input id="iban" name="iban" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="42" required aria-describedby="f-iban"><p class="fehler" id="f-iban"></p></div>
 </div>
 <div class="nurbuchen">
-<div class="summe"><div><b>Betreuung Ihrer Anzeigen</b><b>300 € im Monat</b></div><div><span>mit 57 € Umsatzsteuer</span><span>357 € im Monat</span></div><p>Monatlich kündbar. Der Betrag wird monatlich per Lastschrift eingezogen. Ihr Werbebudget zahlen Sie direkt an Google und Microsoft.</p></div>
-<label class="haken"><input type="checkbox" id="agb" name="agb" value="ja" required aria-describedby="f-agb"><span>Ich buche für ein Unternehmen und akzeptiere die <a href="vertragsbedingungen.html" target="_blank">Vertragsbedingungen</a>.</span></label>
+<div class="summe"><div><b>Betreuung Ihrer Anzeigen</b><b>300 € im Monat</b></div><div><span>mit 57 € Umsatzsteuer</span><span>357 € im Monat</span></div><p>Monatlich kündbar. Zahlung monatlich im Voraus per Lastschrift, das erste Mal nach meiner Bestätigung. Ihr Werbebudget zahlen Sie direkt an Google und Microsoft.</p></div>
+<label class="haken"><input type="checkbox" id="agb" name="agb" value="ja" required aria-describedby="f-agb"><span>Ich buche für ein Unternehmen und akzeptiere die <a href="agb.html" target="_blank">AGB</a>.</span></label>
 <p class="fehler" id="f-agb"></p>
 <label class="haken" style="margin-top:14px"><input type="checkbox" id="mandat" name="mandat" value="ja" required aria-describedby="f-mandat mandatstext"><span>Ich erteile das SEPA-Lastschriftmandat für dieses Konto.</span></label>
 <p class="fehler" id="f-mandat"></p>
@@ -211,7 +211,7 @@ a{color:#17201a}a:hover{color:#1f5238}
 <footer style="background: #17201a; color: #e6e1d6; font-size: 16px">
 <div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px">
 <div>WerbeStapler, Marlon Gomoll, Berlin. Angebot nur für Unternehmen. Kein Unternehmen von Google oder Microsoft.</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="tel:+493075437405" style="color: #e6e1d6; text-decoration: none">030 75437405</a><a href="impressum.html" style="color: #ffffff">Impressum</a><a href="datenschutz.html" style="color: #ffffff">Datenschutz</a><a href="vertragsbedingungen.html" style="color: #ffffff">Vertragsbedingungen</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="tel:+493075437405" style="color: #e6e1d6; text-decoration: none">030 75437405</a><a href="impressum.html" style="color: #ffffff">Impressum</a><a href="datenschutz.html" style="color: #ffffff">Datenschutz</a><a href="agb.html" style="color: #ffffff">AGB</a></div>
 </div>
 </footer>
 </div>
@@ -234,7 +234,7 @@ if(leer('telefon'))e.telefon='Unter welcher Nummer erreiche ich Sie?';
 if(bucht()&&leer('email'))e.email='Wohin darf ich Bestätigung und Rechnung schicken?';
 if(bucht()&&!ibanok($('iban').value))e.iban=leer('iban')?'Von welchem Konto darf ich den Betrag einziehen?':'Diese IBAN stimmt nicht.';
 if(bucht()&&!$('mandat').checked)e.mandat='Bitte erteilen Sie das Lastschriftmandat.';
-if(bucht()&&!$('agb').checked)e.agb='Bitte bestätigen Sie die Vertragsbedingungen.';
+if(bucht()&&!$('agb').checked)e.agb='Bitte bestätigen Sie die AGB.';
 fehler(e);if(Object.keys(e).length)return;
 knopf.disabled=true;
 fetch('anfrage.php',{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(j){

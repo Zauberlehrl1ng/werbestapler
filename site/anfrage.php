@@ -6,7 +6,7 @@ date_default_timezone_set('Europe/Berlin');
 
 const AN = 'kontakt@werbestapler.de';
 const MAX_PRO_TAG = 40;
-const STAND = 'Dezember 2026';    // date of the terms, see vertragsbedingungen.html
+const STAND = 'Dezember 2026';    // date of the terms, see agb.html
 const GLAEUBIGER_ID = '';          // SEPA creditor ID, also in index.html; bookings stay closed while empty
 
 function antwort(int $code, array $daten): never {
@@ -60,7 +60,7 @@ try {
     $iban = strtoupper(preg_replace('/\s+/', '', feld('iban', 42)));
     if ($buchen && !ibanOk($iban)) $f['iban'] = $iban === '' ? 'Von welchem Konto darf ich den Betrag einziehen?' : 'Diese IBAN stimmt nicht.';
     if ($buchen && feld('mandat', 5) !== 'ja') $f['mandat'] = 'Bitte erteilen Sie das Lastschriftmandat.';
-    if ($buchen && feld('agb', 5) !== 'ja') $f['agb'] = 'Bitte bestätigen Sie die Vertragsbedingungen.';
+    if ($buchen && feld('agb', 5) !== 'ja') $f['agb'] = 'Bitte bestätigen Sie die AGB.';
     if ($f) antwort(422, ['fehler' => $f]);
     if (zuViele()) throw new RuntimeException('daily limit');
 
@@ -71,14 +71,14 @@ try {
         $mandat = "SEPA-Lastschriftmandat, erteilt online am $zeit\nMandatsreferenz: $ref\nGläubiger-Identifikationsnummer: " . GLAEUBIGER_ID . "\nZahlungsempfänger: Marlon Gomoll, WerbeStapler, Stralauer Platz 34, 10243 Berlin\nWiederkehrende Zahlung\n\n"
             . "Ich ermächtige Marlon Gomoll, WerbeStapler, Zahlungen von meinem Konto mittels Lastschrift einzuziehen. Zugleich weise ich mein Kreditinstitut an, die von Marlon Gomoll, WerbeStapler, auf mein Konto gezogenen Lastschriften einzulösen.\n\nHinweis: Ich kann innerhalb von acht Wochen, beginnend mit dem Belastungsdatum, die Erstattung des belasteten Betrages verlangen. Es gelten dabei die mit meinem Kreditinstitut vereinbarten Bedingungen.\n";
         senden(AN, "Buchung: $firma", "Neue Buchung: 300 € im Monat zzgl. USt.\n\nFirma: $firma\nTelefon: $tel\nE-Mail: $mail\nEingang: $zeit\n"
-            . "Vertragsbedingungen: bestätigt, Stand " . STAND . "\n\nKontoinhaber: $firma\nIBAN: $iban\n$mandat\nErst einziehen, wenn du bestätigt und die Rechnung geschickt hast. Der Vertrag kommt erst zustande, wenn du die Buchung per E-Mail bestätigst.\n", $mail);
+            . "AGB: bestätigt, Stand " . STAND . "\n\nKontoinhaber: $firma\nIBAN: $iban\n$mandat\nErst einziehen, wenn du bestätigt und die Rechnung geschickt hast. Der Vertrag kommt erst zustande, wenn du die Buchung bis zum " . date('d.m.Y', time() + 7 * 86400) . " per E-Mail bestätigst.\n", $mail);
         // The company name is left out here, so the form cannot be used to send other people's text to strangers.
         try { senden($mail, 'Ihre Buchung bei WerbeStapler ist eingegangen', "Guten Tag,\n\nvielen Dank, Ihre Buchung ist am $zeit eingegangen:\n\n"
             . "Betreuung Ihrer Anzeigen bei Google und Bing\n300,00 € im Monat zuzüglich 57,00 € Umsatzsteuer, zusammen 357,00 €\n"
-            . "Monatlich kündbar, Zahlung per Lastschrift. Ihr Werbebudget zahlen Sie direkt an Google und Microsoft.\n\n"
-            . "Ich sehe mir Ihre Firma an und melde mich bei Ihnen. Der Vertrag kommt zustande, wenn ich Ihre Buchung per E-Mail bestätige.\n\n"
+            . "Monatlich kündbar, Zahlung monatlich im Voraus per Lastschrift. Ihr Werbebudget zahlen Sie direkt an Google und Microsoft.\n\n"
+            . "Ich sehe mir Ihre Firma an und melde mich bei Ihnen. Der Vertrag kommt zustande, wenn ich Ihre Buchung innerhalb von sieben Tagen per E-Mail bestätige.\n\n"
             . "Vorher buche ich nichts ab.\n\nKonto: IBAN endet auf " . substr($iban, -4) . "\n$mandat\n"
-            . "Vertragsbedingungen (Stand " . STAND . "):\nhttps://werbestapler.de/vertragsbedingungen.html\n\n"
+            . "AGB (Stand " . STAND . "):\nhttps://werbestapler.de/agb.html\n\n"
             . "Sie haben nichts gebucht? Dann genügt eine kurze Antwort auf diese E-Mail.\n\n"
             . "Mit freundlichen Grüßen\nMarlon Gomoll\n\nWerbeStapler\nStralauer Platz 34, 10243 Berlin\nkontakt@werbestapler.de\n", AN);
         } catch (RuntimeException $e) { error_log('anfrage.php: confirmation to customer failed'); }   // the order itself has arrived
