@@ -29,14 +29,9 @@ a{color:#17201a}a:hover{color:#1f5238}
 .hell,.hell:hover{background:#fff;color:#17201a}
 .karte{flex:1 1 520px;min-width:0;box-sizing:border-box;background:#fff;color:#17201a;border-radius:8px;padding:clamp(20px,3vw,36px)}
 .karte [hidden]{display:none!important}
-.karte fieldset{border:0;margin:0;padding:0;min-width:0}.karte legend{padding:0;margin-bottom:6px;font-weight:500}.karte legend span{font-weight:400;color:#57544c}
-.wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(30%,1fr));gap:8px}@media(max-width:480px){.wahl{font-size:16px}}
-.wahl label{position:relative;display:grid;place-items:center;text-align:center;border:1px solid #a39c8e;border-radius:4px;padding:9px 2px;line-height:1.3;cursor:pointer}
-.wahl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.wahl label:hover{border-color:#1f5238}.wahl label:has(:checked){background:#1f5238;border-color:#1f5238;color:#fff}.wahl label:has(:focus-visible){outline:3px solid #1f5238;outline-offset:2px}
-.felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px 20px;margin-bottom:24px}.breit{grid-column:1/-1}
-.felder>div>label{display:block;font-weight:500;margin-bottom:4px}.felder>div>label span{font-weight:400;color:#57544c}
-.felder>div>input,textarea{display:block;resize:vertical;box-sizing:border-box;width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #8a8375;border-radius:4px;padding:11px 12px}.felder>div>input:focus,textarea:focus,.karte button:focus-visible{outline:3px solid #1f5238;outline-offset:1px}
+.felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px 20px;margin-bottom:24px}
+.felder>div>label{display:block;font-weight:500;margin-bottom:4px}
+.felder>div>input{box-sizing:border-box;width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #8a8375;border-radius:4px;padding:11px 12px}.felder>div>input:focus,.karte button:focus-visible{outline:3px solid #1f5238;outline-offset:1px}
 .felder [aria-invalid=true]{border-color:#b3261e}.fehler{margin:6px 0 0;color:#b3261e;font-size:16px}.fehler:empty{display:none}
 .klein{margin:16px 0 0;font-size:16px;color:#57544c}#fertig{outline:0}#fertig h3{margin:0 0 10px;font-size:27px;font-weight:500;line-height:1.25}#fertig p{margin:0}
 </style>
@@ -172,20 +167,15 @@ a{color:#17201a}a:hover{color:#1f5238}
 <section id="anfrage" style="background: #1f5238; color: #ffffff">
 <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 72px">
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<h2 style="margin: 0; font-weight: 300; font-size: clamp(32px, 3.8vw, 48px); line-height: 1.15; text-wrap: balance">Erzählen Sie mir, was Sie verkaufen</h2>
-<p style="margin: 0; max-width: 460px">Ich sehe mir jede Anfrage selbst an und prüfe, ob sich Anzeigen für Sie lohnen. Danach melde ich mich bei Ihnen.</p>
+<h2 style="margin: 0; font-weight: 300; font-size: clamp(32px, 3.8vw, 48px); line-height: 1.15; text-wrap: balance">Firma und Nummer genügen</h2>
+<p style="margin: 0; max-width: 460px">Ich sehe mir an, was Sie verkaufen und wer in Ihrer Branche schon wirbt. Danach melde ich mich bei Ihnen.</p>
 <p style="margin: 0; max-width: 460px">Das erste Gespräch kostet nichts.</p>
 </div>
 <div class="karte">
 <form id="af" action="anfrage.php" method="post" novalidate>
 <div class="felder">
-<div class="breit"><label for="was">Was verkaufen Sie?</label><textarea id="was" name="was" rows="3" maxlength="1000" required aria-describedby="f-was"></textarea><p class="fehler" id="f-was"></p></div>
-<fieldset class="breit"><legend>Was bringt ein typischer Verkauf ein? <span>(freiwillig)</span></legend><div class="wahl"><label><input type="radio" name="wert" value="unter 10.000 €"><span>unter 10.000&nbsp;€</span></label><label><input type="radio" name="wert" value="10.000 bis 50.000 €"><span>bis 50.000&nbsp;€</span></label><label><input type="radio" name="wert" value="über 50.000 €"><span>über 50.000&nbsp;€</span></label></div></fieldset>
-<div><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="f-name"><p class="fehler" id="f-name"></p></div>
-<div><label for="firma">Firma <span>(freiwillig)</span></label><input id="firma" name="firma" autocomplete="organization" maxlength="100"></div>
-<div><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="40" aria-describedby="f-telefon"><p class="fehler" id="f-telefon"></p></div>
-<div><label for="email">oder E-Mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="f-email"><p class="fehler" id="f-email"></p></div>
-<fieldset class="breit"><legend>Wann sind Sie gut erreichbar? <span>(freiwillig)</span></legend><div class="wahl"><label><input type="radio" name="zeit" value="vormittags"><span>vormittags</span></label><label><input type="radio" name="zeit" value="nachmittags"><span>nachmittags</span></label></div></fieldset>
+<div><label for="firma">Firma</label><input id="firma" name="firma" autocomplete="organization" maxlength="100" required aria-describedby="f-firma"><p class="fehler" id="f-firma"></p></div>
+<div><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="40" required aria-describedby="f-telefon"><p class="fehler" id="f-telefon"></p></div>
 </div>
 <div hidden><label for="webseite">Bitte leer lassen</label><input id="webseite" name="webseite" tabindex="-1" autocomplete="off"></div>
 <button class="knopf" type="submit">Erstgespräch anfragen</button>
@@ -213,11 +203,10 @@ h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();h.style.s
 <script>
 (function(){
 var f=document.getElementById('af'),knopf=f.querySelector('button'),$=function(i){return document.getElementById(i)};
-function fehler(e){var erstes;['was','name','telefon','email','allgemein'].forEach(function(k){$('f-'+k).textContent=e[k]||'';var i=$(k);if(i){i.setAttribute('aria-invalid',e[k]?'true':'false');if(e[k]&&!erstes)erstes=i}});if(erstes)erstes.focus()}
+function fehler(e){var erstes;['firma','telefon','allgemein'].forEach(function(k){$('f-'+k).textContent=e[k]||'';var i=$(k);if(i){i.setAttribute('aria-invalid',e[k]?'true':'false');if(e[k]&&!erstes)erstes=i}});if(erstes)erstes.focus()}
 f.addEventListener('submit',function(ev){ev.preventDefault();var e={},leer=function(i){return !$(i).value.trim()};
-if(leer('was'))e.was='Bitte schreiben Sie kurz, was Sie verkaufen.';
-if(leer('name'))e.name='Bitte geben Sie Ihren Namen an.';
-if(leer('telefon')&&leer('email'))e.telefon='Bitte geben Sie Telefon oder E-Mail an.';
+if(leer('firma'))e.firma='Bitte geben Sie Ihre Firma an.';
+if(leer('telefon'))e.telefon='Unter welcher Nummer erreiche ich Sie?';
 fehler(e);if(Object.keys(e).length)return;
 knopf.disabled=true;
 fetch('anfrage.php',{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(j){
